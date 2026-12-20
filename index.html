@@ -21,7 +21,7 @@ function showApp(email){
   $("logoutBtn").style.display="block";
   $("logoutBtn").textContent="Log out ("+email+")";
 }
-function const du=users();if(!du["demo@agrovault.ng"]){du["demo@agrovault.ng"]=hash("demo1234");saveUsers(du);}if(!localStorage.getItem("agro")){localStorage.setItem("agro",JSON.stringify([{t:"Research farmers in Niger State",c:"Research",d:"2027-01-08",done:true},{t:"MVP development",c:"MVP",d:"2027-01-22",done:false},{t:"Test with 30 farmers in Niger State",c:"Testing",d:"",done:false},{t:"Record demo video",c:"Demo",d:"",done:true}]));}checkSession(){
+function checkSession(){ const du=users();if(!du["demo@agrovault.ng"]){du["demo@agrovault.ng"]=hash("demo1234");saveUsers(du);}if(!localStorage.getItem("agro")){localStorage.setItem("agro",JSON.stringify([{t:"Research farmers in Niger State",c:"Research",d:"2027-01-08",done:true},{t:"MVP development",c:"MVP",d:"2027-01-22",done:false},{t:"Test with 30 farmers in Niger State",c:"Testing",d:"",done:false},{t:"Record demo video",c:"Demo",d:"",done:true}]));}checkSession(){
   try{
     const s=JSON.parse(localStorage.getItem("agrovault_session")||"null");
     if(s && s.email && Date.now()<s.expires){showApp(s.email);return}
