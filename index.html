@@ -1,1 +1,63 @@
-<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agrovault NG To-Do</title><style>body{font-family:Arial;background:#f3f7f0;margin:0}header{background:#14532d;color:#fff;text-align:center;padding:25px}main{max-width:700px;margin:20px auto;padding:15px}.card{background:#fff;padding:18px;border-radius:14px;margin-bottom:15px}input,select,button{padding:11px;margin:4px;border-radius:9px;border:1px solid #ccc}button{background:#16a34a;color:#fff;border:0;font-weight:bold}.task{display:flex;gap:10px;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px 0}.done{text-decoration:line-through;color:#888}.del{background:#dc2626;margin-left:auto}</style></head><body><header><img src="Screenshot_20261220-171425_1.png" alt="AGROVAULT NG logo" style="width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 10px;border-radius:50%"><h1>🌾 AGROVAULT NG</h1><p>PRESERVE MORE. WASTE LESS. EARN BETTER.</p><h2>Team To-Do List</h2></header><main><div class="card"><input id="t" placeholder="New task" style="width:55%"><select id="c"><option>Research</option><option>MVP</option><option>AI</option><option>Testing</option><option>Demo</option></select><input id="d" type="date"><button onclick="add()">Add</button></div><div class="card"><button onclick="f='all';show()">All</button><button onclick="f='pending';show()">Pending</button><button onclick="f='done';show()">Completed</button><p id="stats"></p><div id="list"></div></div></main><script>let f='all';let tasks=JSON.parse(localStorage.getItem('agro')||'null')||[{t:'Research and farmer validation',c:'Research',d:'2027-01-08',done:false},{t:'MVP development',c:'MVP',d:'2027-01-22',done:false},{t:'AI integration and testing',c:'AI',d:'2027-02-05',done:false},{t:'Test with 30 farmers in Niger State',c:'Testing',d:'',done:false},{t:'Prepare Demo Day pitch video',c:'Demo',d:'',done:false}];function show(){localStorage.setItem('agro',JSON.stringify(tasks));stats.textContent='Total: '+tasks.length+' | Pending: '+tasks.filter(x=>!x.done).length+' | Completed: '+tasks.filter(x=>x.done).length;list.innerHTML=tasks.map((x,i)=>f=='all'||(f=='done')==x.done?`<div class="task"><input type="checkbox" ${x.done?'checked':''} onchange="tasks[${i}].done=!tasks[${i}].done;show()"><span class="${x.done?'done':''}"><b>${x.t}</b><br><small>${x.c} ${x.d?'| Due '+x.d:''}</small></span><button class="del" onclick="tasks.splice(${i},1);show()">Delete</button></div>`:'').join('')}function add(){if(!t.value.trim())return;tasks.unshift({t:t.value,c:c.value,d:d.value,done:false});t.value='';show()}show()</script></body></html>
+<!DOCTYPE html><html><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Agrovault NG To-Do</title><style>body{font-family:Arial;background:#f3f7f0;margin:0}header{background:#14532d;color:#fff;text-align:center;padding:25px}main{max-width:700px;margin:20px auto;padding:15px}.card{background:#fff;padding:18px;border-radius:14px;margin-bottom:15px}input,select,button{padding:11px;margin:4px;border-radius:9px;border:1px solid #ccc}button{background:#16a34a;color:#fff;border:0;font-weight:bold}.task{display:flex;gap:10px;padding:12px;border:1px solid #ddd;border-radius:10px;margin:8px <div id="authScreen" style="position:fixed;inset:0;background:#0b3d2e;z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;font-family:Arial,sans-serif">
+<div style="background:#fff;width:100%;max-width:360px;border-radius:16px;padding:24px;text-align:center">
+<img src="Screenshot_20261220-171425_1.png" style="width:80px;height:80px;object-fit:contain;border-radius:50%">
+<h2 id="authTitle" style="color:#0b3d2e;margin:10px 0">Log in to AGROVAULT NG</h2>
+<p id="authError" style="color:#c0392b;min-height:20px;font-size:14px"></p>
+<input id="authEmail" type="text" placeholder="Email or username" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px">
+<input id="authPass" type="password" placeholder="Password" style="width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border:1px solid #ccc;border-radius:8px">
+<button id="authBtn" style="width:100%;padding:12px;margin-top:10px;background:#0b3d2e;color:#fff;border:0;border-radius:8px;font-weight:bold">Log in</button>
+<p style="font-size:14px"><a href="#" id="authToggle">New here? Sign up</a></p>
+</div></div>
+<button id="logoutBtn" style="display:none;position:fixed;top:12px;right:12px;z-index:9998;padding:8px 14px;background:#c0392b;color:#fff;border:0;border-radius:8px;font-weight:bold">Log out</button>
+<script>
+(function(){
+let mode="login";
+const $=id=>document.getElementById(id);
+const users=()=>JSON.parse(localStorage.getItem("agrovault_users")||"{}");
+const saveUsers=u=>localStorage.setItem("agrovault_users",JSON.stringify(u));
+function hash(s){let h=0;for(let i=0;i<s.length;i++){h=(h<<5)-h+s.charCodeAt(i);h|=0}return String(h)}
+function showApp(email){
+  $("authScreen").style.display="none";
+  $("logoutBtn").style.display="block";
+  $("logoutBtn").textContent="Log out ("+email+")";
+}
+function checkSession(){
+  try{
+    const s=JSON.parse(localStorage.getItem("agrovault_session")||"null");
+    if(s && s.email && Date.now()<s.expires){showApp(s.email);return}
+  }catch(e){}
+  localStorage.removeItem("agrovault_session");
+  $("authScreen").style.display="flex";
+  $("logoutBtn").style.display="none";
+}
+$("authToggle").onclick=e=>{
+  e.preventDefault();
+  mode=mode==="login"?"signup":"login";
+  $("authTitle").textContent=mode==="login"?"Log in to AGROVAULT NG":"Sign up for AGROVAULT NG";
+  $("authBtn").textContent=mode==="login"?"Log in":"Sign up";
+  $("authToggle").textContent=mode==="login"?"New here? Sign up":"Already have an account? Log in";
+  $("authError").textContent="";
+};
+$("authBtn").onclick=()=>{
+  const email=$("authEmail").value.trim().toLowerCase();
+  const pass=$("authPass").value;
+  const err=m=>$("authError").textContent=m;
+  if(!email||!pass)return err("Please fill in both email/username and password.");
+  if(pass.length<4)return err("Password must be at least 4 characters.");
+  const u=users();
+  if(mode==="signup"){
+    if(u[email])return err("An account with this email/username already exists. Please log in.");
+    u[email]=hash(pass);saveUsers(u);
+  }else{
+    if(!u[email]||u[email]!==hash(pass))return err("Wrong email/username or password.");
+  }
+  localStorage.setItem("agrovault_session",JSON.stringify({email:email,expires:Date.now()+7*24*60*60*1000}));
+  err("");checkSession();
+};
+$("logoutBtn").onclick=()=>{
+  localStorage.removeItem("agrovault_session");
+  location.reload();
+};
+checkSession();
+})();
+</script> src="Screenshot_20261220-171425_1.png" alt="AGROVAULT NG logo" style="width:90px;height:90px;object-fit:contain;display:block;margin:0 auto 10px;border-radius:50%"><h1>🌾 AGROVAULT NG</h1><p>PRESERVE MORE. WASTE LESS. EARN BETTER.</p><h2>Team To-Do List</h2></header><main><div class="card"><input id="t" placeholder="New task" style="width:55%"><select id="c"><option>Research</option><option>MVP</option><option>AI</option><option>Testing</option><option>Demo</option></select><input id="d" type="date"><button onclick="add()">Add</button></div><div class="card"><button onclick="f='all';show()">All</button><button onclick="f='pending';show()">Pending</button><button onclick="f='done';show()">Completed</button><p id="stats"></p><div id="list"></div></div></main><script>let f='all';let tasks=JSON.parse(localStorage.getItem('agro')||'null')||[{t:'Research and farmer validation',c:'Research',d:'2027-01-08',done:false},{t:'MVP development',c:'MVP',d:'2027-01-22',done:false},{t:'AI integration and testing',c:'AI',d:'2027-02-05',done:false},{t:'Test with 30 farmers in Niger State',c:'Testing',d:'',done:false},{t:'Prepare Demo Day pitch video',c:'Demo',d:'',done:false}];function show(){localStorage.setItem('agro',JSON.stringify(tasks));stats.textContent='Total: '+tasks.length+' | Pending: '+tasks.filter(x=>!x.done).length+' | Completed: '+tasks.filter(x=>x.done).length;list.innerHTML=tasks.map((x,i)=>f=='all'||(f=='done')==x.done?`<div class="task"><input type="checkbox" ${x.done?'checked':''} onchange="tasks[${i}].done=!tasks[${i}].done;show()"><span class="${x.done?'done':''}"><b>${x.t}</b><br><small>${x.c} ${x.d?'| Due '+x.d:''}</small></span><button class="del" onclick="tasks.splice(${i},1);show()">Delete</button></div>`:'').join('')}function add(){if(!t.value.trim())return;tasks.unshift({t:t.value,c:c.value,d:d.value,done:false});t.value='';show()}show()</script></body></html>
