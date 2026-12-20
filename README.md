@@ -17,6 +17,8 @@ A todo list web app with user authentication. Users can sign up, log in, and man
 
 ## Live App
 https://kinzolicious-blip.github.io/Agrovault-todo-app/
+Demo login: demo@agrovault.ng / demo1234
+The demo account is pre-loaded with a mix of open and done tasks.
 
 ## How to Run Locally
 1. Clone this repository: `git clone https://github.com/kinzolicious-blip/Agrovault-todo-app.git`
