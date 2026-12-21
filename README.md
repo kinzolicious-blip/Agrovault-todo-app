@@ -28,4 +28,4 @@ No build step or installation is required.
 
 ## Known Issues
 - Data is stored in the browser with localStorage, so accounts and tasks do not sync across devices or browsers
-- Clearing browser storage will remove saved accounts and tasks
+- Clearing browser storage will remove saved accounts and tasks lawal Haruna 
