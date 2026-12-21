@@ -1,6 +1,6 @@
 # AgroVault Todo App
 
-A todo list web app with user authentication. Users can sign up, log in, and manage their tasks. Signed-out visitors are sent to the login page and cannot see list data.
+A to-do list web app with user authentication. Users can sign up, log in, and manage their tasks. Signed-out visitors are sent to the login page and cannot see list data.
 
 ## Features
 - Sign up with email/username and password.
@@ -8,7 +8,7 @@ A todo list web app with user authentication. Users can sign up, log in, and man
 - Session persists across page refreshes.
 - Clear errors for wrong credentials, duplicate accounts, and empty fields.
 - Add, complete, and delete tasks.
-- Mix of open and done items.
+- Mix of open and done(completed items.
 
 ## Stack and Hosting
 - HTML, CSS, and JavaScript.
